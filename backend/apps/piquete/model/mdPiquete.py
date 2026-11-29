@@ -87,3 +87,18 @@ def excluir(piqueteid):
     conn.commit()
     conn.close()
     return apagado is not None
+
+def existe_por_pasto(pastoid):
+    conn = get_conexao()
+    cur = conn.cursor()
+    cur.execute(
+        """
+        SELECT piqueteid FROM piquete
+        WHERE pastoidfk = %s AND removido = FALSE
+        LIMIT 1
+        """,
+        (pastoid,),
+    )
+    piquete = cur.fetchone()
+    conn.close()
+    return piquete is not None

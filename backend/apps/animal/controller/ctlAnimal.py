@@ -4,6 +4,7 @@ from flask import Blueprint, jsonify, request
 
 from auth import token_obrigatorio
 from apps.animal.model import mdAnimal
+from apps.alocado.model import mdAlocado
 
 bp_animal = Blueprint("animal", __name__)
 
@@ -67,6 +68,8 @@ def update(animalid):
 @bp_animal.delete("/animal/<int:animalid>")
 @token_obrigatorio
 def delete(animalid):
+    if mdAlocado.existe_por_animal(animalid):
+        return jsonify({"erro": "Não é possível excluir: o animal possui alocações cadastradas."}), 409
     if not mdAnimal.excluir(animalid):
         return jsonify({"erro": "Animal não encontrado."}), 404
     return jsonify({"mensagem": "Animal excluído."})

@@ -87,3 +87,34 @@ def excluir(alocadoid):
     conn.commit()
     conn.close()
     return apagado is not None
+
+def existe_por_piquete(piqueteid):
+    conn = get_conexao()
+    cur = conn.cursor()
+    cur.execute(
+        """
+        SELECT alocadoid FROM alocado
+        WHERE piqueteidfk = %s AND removido = FALSE
+        LIMIT 1
+        """,
+        (piqueteid,),
+    )
+    alocado = cur.fetchone()
+    conn.close()
+    return alocado is not None
+
+
+def existe_por_animal(animalid):
+    conn = get_conexao()
+    cur = conn.cursor()
+    cur.execute(
+        """
+        SELECT alocadoid FROM alocado
+        WHERE animalidifk = %s AND removido = FALSE
+        LIMIT 1
+        """,
+        (animalid,),
+    )
+    alocado = cur.fetchone()
+    conn.close()
+    return alocado is not None

@@ -2,6 +2,7 @@ from flask import Blueprint, jsonify, request
 
 from auth import token_obrigatorio
 from apps.pasto.model import mdPasto
+from apps.piquete.model import mdPiquete
 
 bp_pasto = Blueprint("pasto", __name__)
 
@@ -55,6 +56,8 @@ def update(pastoid):
 @bp_pasto.delete("/pasto/<int:pastoid>")
 @token_obrigatorio
 def delete(pastoid):
+    if mdPiquete.existe_por_pasto(pastoid):
+        return jsonify({"erro": "Não é possível excluir: o pasto possui piquetes cadastrados."}), 409
     if not mdPasto.excluir(pastoid):
         return jsonify({"erro": "Pasto não encontrado."}), 404
     return jsonify({"mensagem": "Pasto excluído."})
