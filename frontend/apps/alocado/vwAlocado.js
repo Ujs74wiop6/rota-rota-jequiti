@@ -23,8 +23,7 @@ if (document.body.dataset.app === 'alocado') {
       { campo: 'animalidifk', rotulo: 'Animal', fmt: (v, l, ctx) => esc(ctx.animais[v] ?? v) },
       { campo: 'piqueteidfk', rotulo: 'Piquete', fmt: (v, l, ctx) => esc(ctx.piquetes[v] ?? v) },
       { campo: 'datainicio', rotulo: 'Início', fmt: (v) => fmtData(v) },
-      //{ campo: 'datafinal', rotulo: 'Final', fmt: (v) => (v ? fmtData(v) : '...') },
-      { campo: 'datafinal', rotulo: 'Final', fmt: (v) => (v ? fmtData(v) : '<img src="/img/erro.png" alt="..." title="..." class="icone">') },
+      { campo: 'datafinal', rotulo: 'Final', fmt: (v) => (v ? fmtData(v) : '<img src="/img/erro.png" alt="Em andamento" title="Em andamento" class="icone">') },
     ],
     campos: [
       {

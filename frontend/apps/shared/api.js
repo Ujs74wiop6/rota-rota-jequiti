@@ -16,6 +16,10 @@ async function apiFetch(caminho, opcoes = {}) {
   }
 
   const dados = await resp.json().catch(() => ({}));
-  if (!resp.ok) throw new Error(dados.erro || dados.mensagem || `Erro ${resp.status}`);
+  if (!resp.ok) {
+    const erro = new Error(dados.erro || dados.mensagem || `Erro ${resp.status}`);
+    erro.status = resp.status;
+    throw erro;
+  }
   return dados;
 }

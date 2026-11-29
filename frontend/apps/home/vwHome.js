@@ -5,6 +5,52 @@ const modulos = [
   ['Alocações', '/alocado', '/apps/alocado/alocado.html'],
 ];
 
+// Pizza: alocações em andamento (sem data final) x encerradas
+function desenharPizza(alocacoes) {
+  const pizza = document.getElementById('pizza');
+  const legenda = document.getElementById('legenda');
+  const total = alocacoes.length;
+
+  if (total === 0) {
+    pizza.style.background = 'var(--cinza)';
+    legenda.innerHTML = '<li>Nenhuma alocação cadastrada.</li>';
+    return;
+  }
+
+  const andamento = alocacoes.filter((a) => !a.datafinal).length;
+  const encerradas = total - andamento;
+  const pctAndamento = Math.round((andamento / total) * 100);
+
+  pizza.style.background =
+    `conic-gradient(var(--destaque) 0 ${(andamento / total) * 100}%, var(--cinza) 0)`;
+  legenda.innerHTML = `
+    <li><span class="cor" style="background: var(--destaque)"></span>Em andamento: <strong>${andamento}</strong> (${pctAndamento}%)</li>
+    <li><span class="cor" style="background: var(--cinza)"></span>Encerradas: <strong>${encerradas}</strong> (${100 - pctAndamento}%)</li>`;
+}
+
+// KPIs calculados a partir das listas que a home já busca
+function desenharKpis(pastos, piquetes, animais, alocacoes) {
+  const ativas = alocacoes.filter((a) => !a.datafinal);
+  const animaisAlocados = new Set(ativas.map((a) => a.animalidifk));
+  const piquetesOcupados = new Set(ativas.map((a) => a.piqueteidfk));
+
+  const area = pastos.reduce((soma, p) => soma + p.areatotal, 0);
+  const qtdOcupados = piquetes.filter((p) => piquetesOcupados.has(p.piqueteid)).length;
+  const qtdAlocados = animais.filter((a) => animaisAlocados.has(a.animalid)).length;
+
+  const kpis = [
+    [area.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ' ha', 'Área total de pastos'],
+    [`${qtdOcupados} de ${piquetes.length}`, 'Piquetes ocupados'],
+    [qtdAlocados, 'Animais em piquetes agora'],
+    [animais.length - qtdAlocados, 'Animais sem alocação'],
+  ];
+
+  document.getElementById('kpis').innerHTML = kpis
+    .map(([valor, rotulo]) => `<div class="kpi">
+      <div class="kpi-valor">${valor}</div><div class="kpi-rotulo">${rotulo}</div></div>`)
+    .join('');
+}
+
 async function carregarHome() {
   const caixa = document.getElementById('cartoes');
   caixa.innerHTML = modulos
@@ -12,10 +58,13 @@ async function carregarHome() {
       <div class="numero" id="qtd${i}">…</div><div>${nome}</div></a>`)
     .join('');
   try {
-    await Promise.all(modulos.map(async ([, rota], i) => {
-      const lista = await apiFetch(rota);
+    const listas = await Promise.all(modulos.map(([, rota]) => apiFetch(rota)));
+    listas.forEach((lista, i) => {
       document.getElementById('qtd' + i).textContent = lista.length;
-    }));
+    });
+    const [pastos, piquetes, animais, alocacoes] = listas;
+    desenharPizza(alocacoes);
+    desenharKpis(pastos, piquetes, animais, alocacoes);
   } catch (e) {
     const aviso = document.getElementById('aviso');
     aviso.textContent = e.message;

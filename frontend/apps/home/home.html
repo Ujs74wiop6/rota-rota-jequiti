@@ -12,6 +12,19 @@
     <h1>Bem-vindo ao controle de pastejo rotacionado</h1>
     <div id="aviso" class="aviso erro" hidden></div>
     <div class="grade" id="cartoes"></div>
+        <div class="painel">
+      <section class="bloco">
+        <h2>Alocações: andamento x encerradas</h2>
+        <div class="pizza-wrap">
+          <div id="pizza" class="pizza" role="img" aria-label="Gráfico de pizza das alocações"></div>
+          <ul id="legenda" class="legenda"></ul>
+        </div>
+      </section>
+      <section class="bloco">
+        <h2>Indicadores</h2>
+        <div id="kpis" class="kpis"></div>
+      </section>
+    </div>
   </main>
   <script src="/config.js"></script>
   <script src="/apps/shared/auth.js"></script>

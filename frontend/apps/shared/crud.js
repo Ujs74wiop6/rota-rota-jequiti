@@ -22,6 +22,13 @@ async function iniciarCrud(cfg) {
           <button type="submit" class="btn">Salvar</button>
         </div>
       </form>
+    </dialog>
+    <dialog id="dlgAviso" class="dlg-aviso">
+      <img src="/img/erro.png" alt="" class="img-aviso">
+      <h2>Exclusão não permitida</h2>
+      <p id="msgAviso"></p>
+      <p class="dica">Exclua primeiro os registros dependentes.</p>
+      <button type="button" id="btnFecharAviso" class="btn">Entendi</button>
     </dialog>`;
 
   const $ = (id) => document.getElementById(id);
@@ -87,6 +94,7 @@ async function iniciarCrud(cfg) {
 
   $('btnNovo').addEventListener('click', () => abrirForm());
   $('btnCancelar').addEventListener('click', () => $('dlg').close());
+  $('btnFecharAviso').addEventListener('click', () => $('dlgAviso').close());
 
   $('linhas').addEventListener('click', async (ev) => {
     const btn = ev.target.closest('button[data-acao]');
@@ -99,7 +107,12 @@ async function iniciarCrud(cfg) {
         aviso('Registro excluído.');
         carregar();
       } catch (e) {
-        aviso(e.message, true);
+        if (e.status === 409) {
+          $('msgAviso').textContent = e.message;
+          $('dlgAviso').showModal();
+        } else {
+          aviso(e.message, true);
+        }
       }
     }
   });
