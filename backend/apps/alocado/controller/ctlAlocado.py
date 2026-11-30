@@ -10,7 +10,7 @@ from apps.piquete.model import mdPiquete
 bp_alocado = Blueprint("alocado", __name__)
 
 
-def validar(dados):
+def validar(dados, alocadoid=0):
     animalidifk = dados.get("animalidifk")
     piqueteidfk = dados.get("piqueteidfk")
     datainicio = dados.get("datainicio")
@@ -43,6 +43,9 @@ def validar(dados):
     else:
         datafinal = None
 
+    if mdAlocado.existe_sobreposicao(animalidifk, datainicio, datafinal, alocadoid):
+        return None, "O animal já possui outra alocação nesse período."
+
     return (animalidifk, piqueteidfk, datainicio, datafinal), None
 
 
@@ -73,7 +76,7 @@ def insert():
 @bp_alocado.put("/alocado/<int:alocadoid>")
 @token_obrigatorio
 def update(alocadoid):
-    valores, erro = validar(request.get_json(silent=True) or {})
+    valores, erro = validar(request.get_json(silent=True) or {}, alocadoid)
     if erro:
         return jsonify({"erro": erro}), 400
     alocado = mdAlocado.atualizar(alocadoid, *valores)

@@ -118,3 +118,22 @@ def existe_por_animal(animalid):
     alocado = cur.fetchone()
     conn.close()
     return alocado is not None
+
+def existe_sobreposicao(animalid, datainicio, datafinal, alocadoid=0):
+    conn = get_conexao()
+    cur = conn.cursor()
+    cur.execute(
+        """
+        SELECT alocadoid FROM alocado
+        WHERE animalidifk = %s
+          AND removido = FALSE
+          AND alocadoid <> %s
+          AND (datafinal IS NULL OR datafinal > %s)
+          AND (%s IS NULL OR datainicio < %s)
+        LIMIT 1
+        """,
+        (animalid, alocadoid, datainicio, datafinal, datafinal),
+    )
+    alocado = cur.fetchone()
+    conn.close()
+    return alocado is not None
