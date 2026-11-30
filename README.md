@@ -90,7 +90,7 @@ erDiagram
 - **Token:** a API devolve um **JWT válido por 1 hora**. Sem token válido, as rotas respondem `401` e o front volta para o login.
 - **Exclusão lógica:** excluir só marca `removido = true`, e nada é apagado do banco.
 - **Integridade na exclusão:** não é possível excluir um pasto que tenha piquetes, nem um piquete ou animal que tenha alocações (resposta `409`). Exclua primeiro os registros dependentes.
-- O sistema não impede que um animal tenha duas alocações com períodos sobrepostos.
+- **Alocações sem sobreposição:** um animal não pode ter duas alocações com períodos que se cruzam.
 - Senha do banco e `JWT_SECRET` ficam no arquivo `.env`, que não vai para o GitHub. O `.env.example` mostra quais variáveis são necessárias.
 
 ## Estrutura
