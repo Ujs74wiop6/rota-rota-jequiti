@@ -84,7 +84,7 @@ input:focus, select:focus { outline: 2px solid var(--azul-violeta); border-color
 
 /* ---- Home: Indicadores ---- */
 /*:root { --cinza: #c9d1c6; }*/
-:root { --cinza: #d3d2e6; --destaque: #5856c0; }
+:root { --cinza: #d3d2e6; --destaque: #5856c0; --agendada: #e2a93b; }
 .painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
 .bloco { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 20px; }
 .bloco h2 { margin: 0 0 16px; font-size: 1.05rem; }
