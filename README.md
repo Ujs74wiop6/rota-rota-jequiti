@@ -11,8 +11,8 @@ Sistema web para controle de **pastejo rotacionado** (módulo agrícola de um ER
 | Camada | Tecnologia | Porta |
 | --- | --- | --- |
 | Front-end | Node.js + Express (HTML/CSS/JS puro) | 3000 |
-| Back-end (API REST) | Python + Flask | 5000 |
-| Banco de dados | PostgreSQL 16 | 5431 (host) |
+| Back-end | Python + Flask | 5000 |
+| Banco de dados | PostgreSQL 16 | 5431 |
 
 ## Como executar
 
